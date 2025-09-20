@@ -1,0 +1,202 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Era Comparison</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+        }
+        
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+            }
+        }
+        
+        .image-container {
+            display: none;
+            position: absolute;
+            z-index: 10;
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .color-transition {
+            transition: filter 2s ease;
+        }
+        
+        .voice-button {
+            cursor: pointer;
+            color: #4CAF50;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Voice Synthesis Function
+        const speakText = (text) => {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            }
+        };
+        
+        // Table Cell Component
+        const TableCell = ({ title, description, imageSrc }) => {
+            const [showImage, setShowImage] = useState(false);
+            const [hasBeenClicked, setHasBeenClicked] = useState(false);
+            
+            const handleClick = () => {
+                setShowImage(!showImage);
+                setHasBeenClicked(true);
+                
+                // Apply color transition effect
+                setTimeout(() => {
+                    setHasBeenClicked(false);
+                }, 2000);
+                
+                // Speak the text
+                speakText(description);
+            };
+            
+            return (
+                <div className="relative bg-white rounded-lg shadow-md overflow-hidden">
+                    <div 
+                        className={`p-4 cursor-pointer ${hasBeenClicked ? 'color-transition' : ''}`}
+                        onClick={handleClick}
+                    >
+                        <h3 className="font-bold text-lg mb-2">{title}</h3>
+                        <p className="text-gray-700">{description}</p>
+                        <span className="voice-button">
+                            <i className="fas fa-volume-up"></i>
+                        </span>
+                    </div>
+                    
+                    {showImage && (
+                        <div className="image-container" style={{ top: '100%', left: '50%', transform: 'translateX(-50%)' }}>
+                            <img src={imageSrc} alt={title} className="w-64 h-auto rounded" />
+                        </div>
+                    )}
+                </div>
+            );
+        };
+        
+        // Main App Component
+        const App = () => {
+            const tableData = [
+                {
+                    title: "Monogamy Era",
+                    description: "Ang tradisyonal na panahon kung saan nakatali ka sa isang tao lamang. Hindi ka pinapayagan na magkaroon ng ibang karelasyon.",
+                    imageSrc: "https://picsum.photos/seed/monogamy/400/300.jpg"
+                },
+                {
+                    title: "Bigamy Era",
+                    description: "Panahon kung saan ang ilang tao ay nagtatangka na magkaroon ng dalawang legal na kasal nang sabay-sabay, na karaniwang ilegal sa karamihan ng mga bansa.",
+                    imageSrc: "https://picsum.photos/seed/bigamy/400/300.jpg"
+                },
+                {
+                    title: "Ex Era",
+                    description: "Panahon kung saan ang iyong mga dating kasintahan ay nananatiling bahagi ng iyong buhay, maaaring bilang kaibigan o komplikadong ugnayan.",
+                    imageSrc: "https://picsum.photos/seed/ex-era/400/300.jpg"
+                },
+                {
+                    title: "Open Relationship",
+                    description: "Relasyong kung saan pareho naming pinapayagan ang pagkakaroon ng iba pang partners sa labas ng pangunahing relasyon.",
+                    imageSrc: "https://picsum.photos/seed/open-relationship/400/300.jpg"
+                },
+                {
+                    title: "Closed Relationship",
+                    description: "Tradisyonal na monogamous na relasyon kung saan nakatali ka sa isang tao lamang nang eksklusibo.",
+                    imageSrc: "https://picsum.photos/seed/closed-relationship/400/300.jpg"
+                },
+                {
+                    title: "Polygamy",
+                    description: "Relasyong kung saan ang isang tao ay mayroong maraming kasal nang sabay-sabay, karaniwang sa konteksto ng relihiyon o kultura.",
+                    imageSrc: "https://picsum.photos/seed/polygamy/400/300.jpg"
+                },
+                {
+                    title: "Consent in Relationships",
+                    description: "Ang kahalagahan ng malayang pagsang-ayon mula sa lahat ng partido sa isang relasyon upang mapanatili ang kalusugan at kasiya-siya ng bawat isa.",
+                    imageSrc: "https://picsum.photos/seed/consent/400/300.jpg"
+                },
+                {
+                    title: "Moving On",
+                    description: "Proseso ng pag-alis sa nakaraang relasyon at pagpunta sa bagong oportunidad, na maaaring kasama ang pagdami ng mga karelasyon.",
+                    imageSrc: "https://picsum.photos/seed/moving-on/400/300.jpg"
+                },
+                {
+                    title: "Modern Dating",
+                    description: "Bagong paraan ng pakikipagrelasyon kung saan ang mga tao ay nag-eexplore ng iba't ibang uri ng ugnayan, kabilang ang open at closed na relasyon.",
+                    imageSrc: "https://picsum.photos/seed/modern-dating/400/300.jpg"
+                },
+                {
+                    title: "Relationship Freedom",
+                    description: "Konsepto kung saan ang bawat tao ay may kalayaan na pumili kung paano nila nais na i-format ang kanilang mga relasyon, mula sa monogamy hanggang sa polyamory.",
+                    imageSrc: "https://picsum.photos/seed/relationship-freedom/400/300.jpg"
+                }
+            ];
+            
+            return (
+                <div className="container mx-auto px-4 py-8">
+                    <h1 className="text-3xl font-bold text-center mb-8">Comparison of Relationship Eras</h1>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {tableData.map((item, index) => (
+                            <TableCell 
+                                key={index}
+                                title={item.title}
+                                description={item.description}
+                                imageSrc={item.imageSrc}
+                            />
+                        ))}
+                    </div>
+                    
+                    <div className="mt-12 text-center">
+                        <h2 className="text-2xl font-semibold mb-4">10 Utos: Bakit Gusto Ko Na Pumasok sa Open Relationship</h2>
+                        <ol className="list-decimal list-inside max-w-4xl mx-auto space-y-2 text-lg">
+                            <li>Hayaan mo silang magkagusto sayo.</li>
+                            <li>Hindi mo alam kung tatagal ba ang relasyon na binubuo ninyo.</li>
+                            <li>Kung sex lang pala habol ng isang lalaki, dapat babae nalang manligaw.</li>
+                            <li>Damihin mo muna ex crushes mo.</li>
+                            <li>Mahirap kasi sa isang relationship kapag ang puso walang consent sa isa.</li>
+                            <li>Kapag yung love letters nasira sa kasunduan, kasalanan nila yun lahat.</li>
+                            <li>Madali akong kausap kasi kung puso pala gusto ko sa kanya.</li>
+                            <li>Pero kung hindi nya sinagot ang oo ko, tanga sya hindi ko na sya mahal.</li>
+                            <li>Tandaan nyo, madali makakamove on ang mga lalaki kung marami pa palang isda sa dagat.</li>
+                            <li>Sina ex magpapadami ng kutsilyo at martilyo sa puso nya kung ayaw ang sagot.</li>
+                        </ol>
+                    </div>
+                </div>
+            );
+        };
+        
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
